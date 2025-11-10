@@ -23,9 +23,7 @@ Route::get('/app/pages/{id}/edit', fn ($id) => view('client.pages.edit'));
 Route::get('/admin', fn () => view('admin.summary'));
 Route::get('/admin/clients', fn () => view('admin.clients'));
 
-// (All API endpoints are now in routes/api.php to avoid CSRF)
 
-// Public page display and tracking
 Route::get('/page/{slug}', function (string $slug) {
     $page = ClientPage::where('slug', $slug)->where('is_published', true)->firstOrFail();
 
@@ -47,4 +45,3 @@ Route::get('/preview/{token}', function (string $token) {
     return view('public.page', ['page' => $page, 'preview' => true]);
 });
 
-// (Themes list moved to routes/api.php)
